@@ -109,6 +109,11 @@
 | [部署：容器、扩容、密钥管理、私有化](https://study.ainiya.de/agent/agent-deploy.html) | [`agent/agent-deploy`](agent/agent-deploy/) | worker + 两个 Dockerfile（多阶段 / 反面教材）+ K8s 清单（Secret、宽限期、KEDA 按 lagCount、NetworkPolicy）；demo.py 比镜像大小、查 docker history、三次 docker stop |
 | [压测和故障演练](https://study.ainiya.de/agent/load-test-drill.html) | [`agent/load-test-drill`](agent/load-test-drill/) | harness.py（开环、令牌桶、熔断、截止时间、工具故障）+ 带 /control 的假供应商；run.py 跑 1×/2×/3× 压测和三次故障演练 |
 | [后训练全景：SFT、DPO、RLHF、GRPO 各解决什么](https://study.ainiya.de/agent/train-overview.html) | [`agent/train-overview`](agent/train-overview/) | signals.py：Qwen3-0.6B 上同一条分诊告警的 SFT loss、DPO loss、GRPO 组内优势（`uv sync --group train`） |
+| [什么时候值得训模型，什么时候改提示词就够](https://study.ainiya.de/agent/train-when-worth.html) | [`agent/train-when-worth`](agent/train-when-worth/) | triage.py（站 11 共用：假告警、规则、提示词、判分、批量推理）；ladder.py 四级提示词、enum_rung.py 约束到枚举 |
+| [数据飞轮：从线上 trace 和反馈到训练数据](https://study.ainiya.de/agent/train-data-flywheel.html) | [`agent/train-data-flywheel`](agent/train-data-flywheel/) | |
+| [奖励从哪来：能自动判对错的奖励、奖励模型、人类偏好](https://study.ainiya.de/agent/train-reward.html) | [`agent/train-reward`](agent/train-reward/) | |
+| [LoRA 微调一个开源小模型](https://study.ainiya.de/agent/train-lora.html) | [`agent/train-lora`](agent/train-lora/) | |
+| [用 GRPO 在分诊任务上做一次强化学习](https://study.ainiya.de/agent/train-grpo.html) | [`agent/train-grpo`](agent/train-grpo/) | |
 
 ## Java 后端架构
 

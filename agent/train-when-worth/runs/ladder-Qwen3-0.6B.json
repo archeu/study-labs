@@ -1,0 +1,111 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "n": 48,
+ "date": "2026-11-30",
+ "results": [
+  {
+   "rung": "① 只说要 JSON",
+   "shots": 0,
+   "prompt_tokens": 160,
+   "sec_per_item": 3.45,
+   "json": 100,
+   "type": 17,
+   "level": 0,
+   "both": 0,
+   "wrong_type_top": [
+    [
+     "error",
+     10
+    ],
+    [
+     "timeout",
+     8
+    ],
+    [
+     "LCP",
+     7
+    ],
+    [
+     "白屏",
+     4
+    ]
+   ]
+  },
+  {
+   "rung": "② 写清类型和级别规则",
+   "shots": 0,
+   "prompt_tokens": 223,
+   "sec_per_item": 4.87,
+   "json": 100,
+   "type": 23,
+   "level": 31,
+   "both": 2,
+   "wrong_type_top": [
+    [
+     "支付",
+     10
+    ],
+    [
+     "admin-web",
+     5
+    ],
+    [
+     "admin-02",
+     4
+    ],
+    [
+     "order-02",
+     3
+    ]
+   ]
+  },
+  {
+   "rung": "③ 规则 + 提醒 + 4 个例子",
+   "shots": 4,
+   "prompt_tokens": 817,
+   "sec_per_item": 16.83,
+   "json": 100,
+   "type": 65,
+   "level": 35,
+   "both": 27,
+   "wrong_type_top": [
+    [
+     "GC",
+     10
+    ],
+    [
+     "数据库",
+     4
+    ],
+    [
+     "支付",
+     2
+    ],
+    [
+     "前端",
+     1
+    ]
+   ]
+  },
+  {
+   "rung": "④ 规则 + 提醒 + 8 个例子",
+   "shots": 8,
+   "prompt_tokens": 1326,
+   "sec_per_item": 31.2,
+   "json": 100,
+   "type": 83,
+   "level": 42,
+   "both": 42,
+   "wrong_type_top": [
+    [
+     "数据库",
+     5
+    ],
+    [
+     "GC",
+     3
+    ]
+   ]
+  }
+ ]
+}
