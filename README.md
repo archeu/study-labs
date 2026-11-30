@@ -113,7 +113,7 @@
 | [数据飞轮：从线上 trace 和反馈到训练数据](https://study.ainiya.de/agent/train-data-flywheel.html) | [`agent/train-data-flywheel`](agent/train-data-flywheel/) | make_traces.py 仿造 4 周分诊 span 和反馈；build_dataset.py 定标签、去重、按时间切、查泄漏，写出 train/val/test/pairs（纯标准库） |
 | [奖励从哪来：能自动判对错的奖励、奖励模型、人类偏好](https://study.ainiya.de/agent/train-reward.html) | [`agent/train-reward`](agent/train-reward/) | reward.py 关键词 / 宽松 / 严格三个版本的分诊奖励和 12 个候选答案，for_trl() 包成 GRPOTrainer 的奖励；test_reward.py 5 条单元测试 |
 | [LoRA 微调一个开源小模型](https://study.ainiya.de/agent/train-lora.html) | [`agent/train-lora`](agent/train-lora/) | `sft_lora.py`：peft LoRA + TRL SFTTrainer 训 Qwen3-0.6B 分诊（CPU，320 条 40 步）；`eval_holdout.py`：留出集对着反馈标签和复核标签各打一次分 |
-| [用 GRPO 在分诊任务上做一次强化学习](https://study.ainiya.de/agent/train-grpo.html) | [`agent/train-grpo`](agent/train-grpo/) | |
+| [用 GRPO 在分诊任务上做一次强化学习](https://study.ainiya.de/agent/train-grpo.html) | [`agent/train-grpo`](agent/train-grpo/) | `grpo_triage.py`：TRL GRPOTrainer 从 SFT 的 LoRA 接着训，奖励用 `strict()`（CPU，30 步，每步 8 个答案），日志和三份评测写进 `runs/` |
 | [部署开源模型：vLLM、Ollama](https://study.ainiya.de/agent/serve-open-models.html) | [`agent/serve-open-models`](agent/serve-open-models/) | |
 
 ## Java 后端架构
