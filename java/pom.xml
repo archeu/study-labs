@@ -164,6 +164,7 @@
     <module>agent/mcp-server-build</module>
     <module>agent/java-agent-frameworks</module>
     <module>agent/java-agent-graph</module>
+    <module>design/system-diagram-capacity-report</module>
   </modules>
 
   <build>
