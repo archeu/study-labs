@@ -1,0 +1,17 @@
+{
+ "adapter": "train-lora/data/r16-n320/adapter",
+ "noisy_labels": 32,
+ "feedback": {
+  "json": 100,
+  "type": 91,
+  "level": 56,
+  "both": 50
+ },
+ "reviewed": {
+  "json": 100,
+  "type": 100,
+  "level": 58,
+  "both": 58
+ },
+ "sec_per_item": 4.52
+}

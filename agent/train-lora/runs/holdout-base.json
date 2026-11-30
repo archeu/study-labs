@@ -1,0 +1,17 @@
+{
+ "adapter": null,
+ "noisy_labels": 32,
+ "feedback": {
+  "json": 99,
+  "type": 18,
+  "level": 29,
+  "both": 4
+ },
+ "reviewed": {
+  "json": 99,
+  "type": 19,
+  "level": 28,
+  "both": 4
+ },
+ "sec_per_item": 4.5
+}

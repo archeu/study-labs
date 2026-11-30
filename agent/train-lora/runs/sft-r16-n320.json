@@ -1,0 +1,111 @@
+{
+ "model": "Qwen/Qwen3-0.6B",
+ "n_train": 320,
+ "epochs": 1.0,
+ "lr": 0.0002,
+ "rank": 16,
+ "alpha": 32,
+ "trainable": 10092544,
+ "total": 606142464,
+ "steps": 40,
+ "train_min": 94.1,
+ "loss": [
+  [
+   5,
+   0.3923
+  ],
+  [
+   10,
+   0.1379
+  ],
+  [
+   15,
+   0.1366
+  ],
+  [
+   20,
+   0.1308
+  ],
+  [
+   25,
+   0.119
+  ],
+  [
+   30,
+   0.1347
+  ],
+  [
+   35,
+   0.1184
+  ],
+  [
+   40,
+   0.1014
+  ]
+ ],
+ "adapter_bytes": 40428559,
+ "eval48": {
+  "json": 100,
+  "type": 100,
+  "level": 46,
+  "both": 46
+ },
+ "test200_before": {
+  "json": 99,
+  "type": 19,
+  "level": 28,
+  "both": 4
+ },
+ "samples": [
+  {
+   "alert": "告警：web-pc 首屏 LCP 4.5s（阈值 2.5s），持续 10 分钟。\n日志：\n23:02:33 INFO C",
+   "gold": "{\"type\": \"前端\", \"level\": \"P2\"}",
+   "out": "{\"type\": \"前端\", \"level\": \"P2\"}"
+  },
+  {
+   "alert": "告警：order-03 接口 P99 1.2s（阈值 800ms），持续 2 分钟。\n日志：\n00:06:24 [Ful",
+   "gold": "{\"type\": \"GC\", \"level\": \"P2\"}",
+   "out": "{\"type\": \"GC\", \"level\": \"P2\"}"
+  },
+  {
+   "alert": "告警：user-01 接口 P99 2.7s（阈值 800ms），持续 8 分钟。\n日志：\n17:26:05 [GC (",
+   "gold": "{\"type\": \"GC\", \"level\": \"P2\"}",
+   "out": "{\"type\": \"GC\", \"level\": \"P2\"}"
+  },
+  {
+   "alert": "告警：admin-web 白屏率 3.1%（阈值 1%），持续 6 分钟。\n日志：\n05:06:39 白屏上报 145 ",
+   "gold": "{\"type\": \"前端\", \"level\": \"P3\"}",
+   "out": "{\"type\": \"前端\", \"level\": \"P2\"}"
+  },
+  {
+   "alert": "告警：pay-02 接口 P99 1.4s（阈值 800ms），持续 6 分钟。\n日志：\n06:01:29 PayCha",
+   "gold": "{\"type\": \"支付\", \"level\": \"P2\"}",
+   "out": "{\"type\": \"支付\", \"level\": \"P2\"}"
+  },
+  {
+   "alert": "告警：user-01 错误率 4.8%（阈值 1%），持续 10 分钟。\n日志：\n18:02:25 Lock wait ",
+   "gold": "{\"type\": \"数据库\", \"level\": \"P2\"}",
+   "out": "{\"type\": \"数据库\", \"level\": \"P2\"}"
+  }
+ ],
+ "total_min": 114.1,
+ "test200_feedback_labels": {
+  "json": 100,
+  "type": 91,
+  "level": 56,
+  "both": 50
+ },
+ "test200": {
+  "json": 100,
+  "type": 100,
+  "level": 58,
+  "both": 58
+ },
+ "test200_before_feedback_labels": {
+  "json": 99,
+  "type": 18,
+  "level": 29,
+  "both": 4
+ },
+ "test200_note": "test200 用复核标签（eval_holdout.py 重新评过，2026-11-30）；本次训练是 EVAL_BEFORE=0 跑的，训练前分数来自 eval_holdout.py 评底座"
+}
