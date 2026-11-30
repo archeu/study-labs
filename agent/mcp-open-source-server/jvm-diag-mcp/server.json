@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.archeu/jvm-diag-mcp",
+  "title": "JVM Diag",
+  "description": "Read-only JVM diagnostics: summarize GC logs and thread dumps",
+  "repository": {
+    "url": "https://github.com/archeu/study-labs",
+    "source": "github",
+    "subfolder": "agent/mcp-open-source-server/jvm-diag-mcp"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "jvm-diag-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--root",
+          "description": "Directory that holds GC logs and thread dumps; files outside it are refused",
+          "isRequired": true,
+          "valueHint": "log_dir"
+        }
+      ]
+    }
+  ]
+}
