@@ -1,0 +1,18 @@
+[
+  {"name": "MCP 2026-07-28 协议 + Python SDK 2.x（FastMCP 改名 MCPServer）", "seen": "2026-11-26", "stop": 8, "kind": "替代",
+   "ring": "采用", "evidence": "站 07、12 本机实测：mcp 2.3.0；Claude Code 先 server/discover，-32601 时回退 initialize", "review_by": "2027-02-28"},
+  {"name": "anthropic Python SDK 2.x（messages.create 不再收 temperature；api_key 发 Bearer）", "seen": "2026-11-22", "stop": 7, "kind": "替代",
+   "ring": "采用", "evidence": "站 02、10 本机实测；变化被模型客户端那一层吸收，编排代码没动", "review_by": "2027-02-28"},
+  {"name": "LangGraph 1.2（默认 recursion_limit 10007）", "seen": "2026-11-26", "stop": 5, "kind": "增强",
+   "ring": "采用", "evidence": "站 08 本机实测；停止条件自己设，不靠默认值", "review_by": "2027-02-28"},
+  {"name": "TRL 1.19 的 GRPO（没有 PPOTrainer）", "seen": "2026-11-30", "stop": 4, "kind": "增强",
+   "ring": "采用", "evidence": "站 11 本机实测：0.6B LoRA 跑通，每步（8 个答案）约 173 秒", "review_by": "2027-03-31"},
+  {"name": "vLLM ARM CPU 镜像 v0.34", "seen": "2026-11-30", "stop": 4, "kind": "替代",
+   "ring": "试用", "evidence": "站 11 本机实测：能跑，fp32 单条 8 秒；同一模型转 Q8_0 后在 Ollama 上约 1.1 秒", "review_by": "2027-01-31"},
+  {"name": "vLLM 在 ARM CPU 上动态加载 LoRA（--enable-lora）", "seen": "2026-11-30", "stop": 4, "kind": "增强",
+   "ring": "暂缓", "evidence": "站 11 本机实测：预热报 einsum 维度错，合并权重后才能跑", "review_by": "2027-03-31"},
+  {"name": "MCP Registry（server.json 2025-12-11 schema）", "seen": "2026-11-30", "stop": 8, "kind": "新增",
+   "ring": "试用", "evidence": "站 12 server.json 用官方 schema 校验通过；还没真的发布", "review_by": "2026-12-31"},
+  {"name": "多模态与 computer use", "seen": "2026-11-30", "stop": 0, "kind": "地图外",
+   "ring": "评估", "evidence": "没有：值班助手的告警、日志、手册全是文本", "review_by": "2027-01-15"}
+]

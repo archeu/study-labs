@@ -118,6 +118,7 @@
 | [一个独立的开源 MCP 服务端](https://study.ainiya.de/agent/mcp-open-source-server.html) | [`agent/mcp-open-source-server`](agent/mcp-open-source-server/) | 独立包 `jvm-diag-mcp/`（三个只读工具、7 个测试、server.json）；`fixtures-gen/` 两个造数据的 Java 程序 |
 | [作品集：值班助手全部开源，附架构文档和评测报告](https://study.ainiya.de/agent/portfolio-open-source.html) | [`agent/portfolio-open-source`](agent/portfolio-open-source/) | `portfolio_check.py` 开源前体检、`eval_report.py` 带区间的评测报告、`replay.py` 录制回放指纹实验、`templates/` 值班助手仓库骨架（README、3 篇 ADR、C4 架构） |
 | [复盘：把 30 周的学习日志整理成文](https://study.ainiya.de/agent/retro-learning-log.html) | [`agent/retro-learning-log`](agent/retro-learning-log/) | `retro.py`：从 study-notes 的 git 历史和 AI 地图生成复盘草稿（时间线、计划 vs 实际、证据缺口） |
+| [跟进新东西的方法：先上地图，再决定学不学](https://study.ainiya.de/agent/follow-new-tech.html) | [`agent/follow-new-tech`](agent/follow-new-tech/) | `cadence.py` 统计 PyPI 发版频率、`radar.json` + `radar.py` 个人技术雷达（落点、档位、证据、复查日期） |
 
 ## Java 后端架构
 
