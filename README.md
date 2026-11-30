@@ -117,6 +117,7 @@
 | [部署开源模型：vLLM、Ollama](https://study.ainiya.de/agent/serve-open-models.html) | [`agent/serve-open-models`](agent/serve-open-models/) | `merge.py` 合并 LoRA；`Modelfile` 给 Ollama；`eval_api.py`：纯标准库调 `/v1/chat/completions`，在 Ollama 和 vLLM（CPU 镜像）上跑同一份评测，比准确率、吞吐和延迟 |
 | [一个独立的开源 MCP 服务端](https://study.ainiya.de/agent/mcp-open-source-server.html) | [`agent/mcp-open-source-server`](agent/mcp-open-source-server/) | 独立包 `jvm-diag-mcp/`（三个只读工具、7 个测试、server.json）；`fixtures-gen/` 两个造数据的 Java 程序 |
 | [作品集：值班助手全部开源，附架构文档和评测报告](https://study.ainiya.de/agent/portfolio-open-source.html) | [`agent/portfolio-open-source`](agent/portfolio-open-source/) | `portfolio_check.py` 开源前体检、`eval_report.py` 带区间的评测报告、`replay.py` 录制回放指纹实验、`templates/` 值班助手仓库骨架（README、3 篇 ADR、C4 架构） |
+| [复盘：把 30 周的学习日志整理成文](https://study.ainiya.de/agent/retro-learning-log.html) | [`agent/retro-learning-log`](agent/retro-learning-log/) | `retro.py`：从 study-notes 的 git 历史和 AI 地图生成复盘草稿（时间线、计划 vs 实际、证据缺口） |
 
 ## Java 后端架构
 
