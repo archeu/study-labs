@@ -1,0 +1,12 @@
+# 放在独立仓库根目录才会生效。每个 PR 跑单元测试和回放模式的 demo；改了提示词的 PR 还要过评测门禁。
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run pytest -q
+      - run: make demo MODE=replay

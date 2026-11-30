@@ -20,7 +20,7 @@ gc_summary("order-svc-gc.log")
 | `gc_summary` | `file`，`since`（HH:MM，可选） | 解析 `-Xlog:gc` 日志：停顿次数、最长停顿、Full GC、回收后堆占用 |
 | `thread_dump_summary` | `file` | 解析 `jcmd <pid> Thread.print` / `jstack`：各状态线程数、谁拿着锁、谁在排队、有没有死锁 |
 
-它只读 `--root` 指定的目录，路径越界直接拒绝；不执行任何命令，也不连 JVM。
+它只读 `--root` 指定的目录，路径越界直接拒绝；不执行任何命令，也不连 JVM；不需要任何 API key。
 
 ## 30 秒用上
 
