@@ -1,0 +1,19 @@
+# 启动顺序实验：socket。镜像用本机已有的 pgvector/pgvector:pg17（靶场用 MySQL，道理一样，见 README）。
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_PASSWORD: range
+    volumes:
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]   # 不写 -h：走 unix socket
+      interval: 1s
+      retries: 60
+  app:
+    # 假扮订单服务：启动时连一次库、查一次商品数，连不上就退出（和不带重试的 Spring Boot 一样）
+    image: pgvector/pgvector:pg17
+    entrypoint: ["psql", "postgresql://postgres:range@db:5432/postgres", "-tAc", "select count(*) from product"]
+    depends_on:
+      db:
+        condition: service_healthy

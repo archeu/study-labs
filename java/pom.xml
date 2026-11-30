@@ -166,6 +166,7 @@
     <module>agent/java-agent-graph</module>
     <module>design/system-diagram-capacity-report</module>
     <module>observability/postmortem-full-loop</module>
+    <module>design/portfolio-trading-range</module>
   </modules>
 
   <build>

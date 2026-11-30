@@ -1,0 +1,204 @@
+# 交易靶场 1.0：一条命令起来的那一套（骨架）。
+#   docker compose up -d                      只起核心：能下单（约 5.5 GB 内存上限）
+#   docker compose --profile mq up -d         再加 Kafka 和消费者
+#   docker compose --profile search up -d     再加 Canal 和 Elasticsearch
+#   docker compose --profile obs up -d        再加 Prometheus、Grafana、Jaeger
+# 规矩：每个服务都有 healthcheck 和 mem_limit；depends_on 一律等 service_healthy；镜像版本写在 .env 里，不用 latest。
+# 版本和学习笔记前几站的页面一致，发布前逐个用 docker manifest inspect 核对标签存在。
+
+x-app: &app
+  restart: "no"
+  environment:
+    JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=75"   # 堆按容器内存算，别写 -Xmx（J14 的雷）
+    SPRING_PROFILES_ACTIVE: "range"
+  healthcheck:
+    test: ["CMD-SHELL", "curl -fs http://localhost:8080/actuator/health/readiness || exit 1"]   # 基础镜像里要有 curl
+    interval: 5s
+    retries: 30
+
+services:
+  mysql:
+    image: ${MYSQL_IMAGE}
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - ./initdb/mysql:/docker-entrypoint-initdb.d:ro   # 建 ds_0、ds_1、券、库存、商品五个库，灌种子数据
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]   # 必须走 TCP：初始化时只开 socket
+      interval: 2s
+      retries: 90
+    mem_limit: 1024m
+
+  redis:
+    image: ${REDIS_IMAGE}
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 30
+    mem_limit: 256m
+
+  nacos:
+    image: ${NACOS_IMAGE}
+    environment:
+      MODE: standalone
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8848/nacos/ || exit 1"]   # TODO 按所用 Nacos 版本的文档换成就绪检查地址
+      interval: 5s
+      retries: 40
+    mem_limit: 1024m
+
+  seata:
+    image: ${SEATA_IMAGE}
+    depends_on:
+      nacos:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:7091/ || exit 1"]   # TODO 按 Seata 版本核对控制台端口和健康检查地址
+      interval: 5s
+      retries: 40
+    mem_limit: 512m
+
+  gateway:
+    <<: *app
+    image: range/gateway:1.0.0
+    ports: ["8000:8080"]
+    depends_on:
+      nacos:
+        condition: service_healthy
+      order-svc:
+        condition: service_healthy
+    mem_limit: 512m
+
+  order-svc:
+    <<: *app
+    image: range/order-svc:1.0.0
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nacos:
+        condition: service_healthy
+      seata:
+        condition: service_healthy
+    mem_limit: 768m
+
+  product-svc:
+    <<: *app
+    image: range/product-svc:1.0.0
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nacos:
+        condition: service_healthy
+    mem_limit: 512m
+
+  coupon-svc:
+    <<: *app
+    image: range/coupon-svc:1.0.0
+    depends_on:
+      mysql:
+        condition: service_healthy
+      seata:
+        condition: service_healthy
+    mem_limit: 512m
+
+  inventory-svc:
+    <<: *app
+    image: range/inventory-svc:1.0.0
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      seata:
+        condition: service_healthy
+    mem_limit: 512m
+
+  kafka:
+    image: ${KAFKA_IMAGE}
+    profiles: [mq]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 5s
+      retries: 30
+    mem_limit: 1024m
+
+  notify-svc:
+    <<: *app
+    image: range/notify-svc:1.0.0
+    profiles: [mq]
+    depends_on:
+      kafka:
+        condition: service_healthy
+    mem_limit: 384m
+
+  points-svc:
+    <<: *app
+    image: range/points-svc:1.0.0
+    profiles: [mq]
+    depends_on:
+      kafka:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    mem_limit: 384m
+
+  elasticsearch:
+    image: ${ES_IMAGE}
+    profiles: [search]
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms768m -Xmx768m"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=1s' || exit 1"]
+      interval: 5s
+      retries: 40
+    mem_limit: 1536m
+
+  canal:
+    image: ${CANAL_IMAGE}
+    profiles: [search]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "exit 0"]   # TODO 换成真正的检查：看 Canal 的位点有没有在走
+      interval: 10s
+      retries: 10
+    mem_limit: 512m
+
+  prometheus:
+    image: ${PROM_IMAGE}
+    profiles: [obs]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9090/-/ready > /dev/null || exit 1"]
+      interval: 5s
+      retries: 20
+    mem_limit: 512m
+
+  grafana:
+    image: ${GRAFANA_IMAGE}
+    profiles: [obs]
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health > /dev/null || exit 1"]
+      interval: 5s
+      retries: 20
+    mem_limit: 256m
+
+  jaeger:
+    image: ${JAEGER_IMAGE}
+    profiles: [obs]
+    healthcheck:
+      test: ["CMD-SHELL", "exit 0"]   # TODO 按 Jaeger 2 的文档换成健康检查扩展的地址
+      interval: 5s
+      retries: 20
+    mem_limit: 512m
