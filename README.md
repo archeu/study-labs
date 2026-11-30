@@ -111,7 +111,7 @@
 | [后训练全景：SFT、DPO、RLHF、GRPO 各解决什么](https://study.ainiya.de/agent/train-overview.html) | [`agent/train-overview`](agent/train-overview/) | signals.py：Qwen3-0.6B 上同一条分诊告警的 SFT loss、DPO loss、GRPO 组内优势（`uv sync --group train`） |
 | [什么时候值得训模型，什么时候改提示词就够](https://study.ainiya.de/agent/train-when-worth.html) | [`agent/train-when-worth`](agent/train-when-worth/) | triage.py（站 11 共用：假告警、规则、提示词、判分、批量推理）；ladder.py 四级提示词、enum_rung.py 约束到枚举 |
 | [数据飞轮：从线上 trace 和反馈到训练数据](https://study.ainiya.de/agent/train-data-flywheel.html) | [`agent/train-data-flywheel`](agent/train-data-flywheel/) | make_traces.py 仿造 4 周分诊 span 和反馈；build_dataset.py 定标签、去重、按时间切、查泄漏，写出 train/val/test/pairs（纯标准库） |
-| [奖励从哪来：能自动判对错的奖励、奖励模型、人类偏好](https://study.ainiya.de/agent/train-reward.html) | [`agent/train-reward`](agent/train-reward/) | |
+| [奖励从哪来：能自动判对错的奖励、奖励模型、人类偏好](https://study.ainiya.de/agent/train-reward.html) | [`agent/train-reward`](agent/train-reward/) | reward.py 关键词 / 宽松 / 严格三个版本的分诊奖励和 12 个候选答案，for_trl() 包成 GRPOTrainer 的奖励；test_reward.py 5 条单元测试 |
 | [LoRA 微调一个开源小模型](https://study.ainiya.de/agent/train-lora.html) | [`agent/train-lora`](agent/train-lora/) | |
 | [用 GRPO 在分诊任务上做一次强化学习](https://study.ainiya.de/agent/train-grpo.html) | [`agent/train-grpo`](agent/train-grpo/) | |
 
