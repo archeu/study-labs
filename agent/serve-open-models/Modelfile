@@ -1,0 +1,10 @@
+# Ollama：分诊模型。FROM 指 convert_hf_to_gguf.py 转出来的 GGUF（容器里挂在 /models 下）。
+#
+# 本机 Ollama 0.40.6 实测：对 Qwen3 用内置的对话渲染，这里写 TEMPLATE 不生效（写和不写，提示词都是 223 个 token）。
+# 训练时提示词末尾是一段空的 <think></think>（关掉思考），所以请求里必须关掉思考：
+#   /api/chat 传 "think": false；OpenAI 兼容接口 /v1/chat/completions 传 "reasoning_effort": "none"。
+# 不关的话，模型先写思考，24 个 token 全写进了 reasoning 字段，content 是空的（48 条全错）。
+FROM /models/triage-0.6b-q8_0.gguf
+
+PARAMETER temperature 0
+PARAMETER num_ctx 2048

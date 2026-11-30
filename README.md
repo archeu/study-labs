@@ -114,7 +114,7 @@
 | [奖励从哪来：能自动判对错的奖励、奖励模型、人类偏好](https://study.ainiya.de/agent/train-reward.html) | [`agent/train-reward`](agent/train-reward/) | reward.py 关键词 / 宽松 / 严格三个版本的分诊奖励和 12 个候选答案，for_trl() 包成 GRPOTrainer 的奖励；test_reward.py 5 条单元测试 |
 | [LoRA 微调一个开源小模型](https://study.ainiya.de/agent/train-lora.html) | [`agent/train-lora`](agent/train-lora/) | `sft_lora.py`：peft LoRA + TRL SFTTrainer 训 Qwen3-0.6B 分诊（CPU，320 条 40 步）；`eval_holdout.py`：留出集对着反馈标签和复核标签各打一次分 |
 | [用 GRPO 在分诊任务上做一次强化学习](https://study.ainiya.de/agent/train-grpo.html) | [`agent/train-grpo`](agent/train-grpo/) | `grpo_triage.py`：TRL GRPOTrainer 从 SFT 的 LoRA 接着训，奖励用 `strict()`（CPU，30 步，每步 8 个答案），日志和三份评测写进 `runs/` |
-| [部署开源模型：vLLM、Ollama](https://study.ainiya.de/agent/serve-open-models.html) | [`agent/serve-open-models`](agent/serve-open-models/) | |
+| [部署开源模型：vLLM、Ollama](https://study.ainiya.de/agent/serve-open-models.html) | [`agent/serve-open-models`](agent/serve-open-models/) | `merge.py` 合并 LoRA；`Modelfile` 给 Ollama；`eval_api.py`：纯标准库调 `/v1/chat/completions`，在 Ollama 和 vLLM（CPU 镜像）上跑同一份评测，比准确率、吞吐和延迟 |
 
 ## Java 后端架构
 
