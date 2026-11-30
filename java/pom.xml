@@ -167,6 +167,7 @@
     <module>design/system-diagram-capacity-report</module>
     <module>observability/postmortem-full-loop</module>
     <module>design/portfolio-trading-range</module>
+    <module>design/architecture-defense</module>
   </modules>
 
   <build>
