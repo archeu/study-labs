@@ -28,6 +28,16 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest"]
+# 站 11 后训练：uv sync --group train（PyTorch 走 CPU 源，本机 2 核 ARM 无 GPU）
+train = ["torch", "transformers", "peft", "trl", "datasets", "accelerate"]
 
 [tool.uv]
 package = false
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
