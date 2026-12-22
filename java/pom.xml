@@ -168,6 +168,7 @@
     <module>observability/postmortem-full-loop</module>
     <module>design/portfolio-trading-range</module>
     <module>design/architecture-defense</module>
+    <module>arch/api-security</module>
   </modules>
 
   <build>
